@@ -1,104 +1,674 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NK Digital Hub 2030 Academic Portal - Premium online classes, K-12 board material tracks, and tech learning modules.">
+
+  <meta name="description" content="NK Digital Hub 2030 Online Classes - Academic learning, Classes 1 to 12, PCB Science, Computer Training and Tally Prime courses.">
+  <meta name="author" content="Narendra Kumar">
+
   <title>Online Classes | NK Digital Hub 2030</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --primary: #06264d;
+      --secondary: #0877c9;
+      --accent: #48c5ff;
+      --text: #172033;
+      --muted: #64778e;
+      --background: #eef3f9;
+      --border: #d3e1ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 5px 20px rgba(6, 38, 77, 0.08);
+    }
+
+    .nav-container {
+      min-height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-menu a {
+      padding: 9px 13px;
+      border-radius: 8px;
+      color: #344b68;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .nav-menu a:hover {
+      background: #e7f4ff;
+      color: var(--secondary);
+    }
+
+    /* HERO */
+
+    .learning-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 85px 0;
+      color: white;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 170, 255, 0.25), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(87, 74, 255, 0.25), transparent 35%),
+        linear-gradient(135deg, #06264d, #084c83 50%, #152b73);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 7px 15px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.10);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .learning-hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.1;
+      margin: 0 0 20px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .learning-hero h1 span {
+      color: var(--accent);
+    }
+
+    .learning-hero p {
+      max-width: 720px;
+      font-size: 17px;
+      color: #d7e9ff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #0877c9, #1554a5);
+      box-shadow: 0 7px 20px rgba(8,119,201,0.25);
+    }
+
+    .btn-secondary {
+      color: #0b4e91;
+      background: white;
+      border: 1px solid #bcd4ed;
+    }
+
+    .btn-secondary:hover {
+      background: #edf7ff;
+    }
+
+    /* LEARNING SECTION */
+
+    .learning-section {
+      padding: 80px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 45px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 30px;
+      color: #0868ae;
+      background: #e7f4ff;
+      border: 1px solid #c6e5fa;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.2;
+      color: var(--primary);
+      margin: 0 0 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* COURSE GRID */
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .course-card {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(22,57,91,0.05);
+      transition: 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: #83bce8;
+      box-shadow: 0 18px 40px rgba(22,57,91,0.12);
+    }
+
+    .course-card::before {
+      content: "";
+      position: absolute;
+      height: 4px;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: linear-gradient(90deg, #0877c9, #48c5ff);
+    }
+
+    .course-icon {
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e1f3ff, #e9e8ff);
+      border: 1px solid #c7dff2;
+      border-radius: 17px;
+      font-size: 31px;
+      margin-bottom: 22px;
+    }
+
+    .course-label {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #eaf5ff;
+      color: #0877c9;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .course-card h2 {
+      font-size: 25px;
+      line-height: 1.25;
+      color: var(--primary);
+      margin: 0 0 13px;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .course-card .btn {
+      width: 100%;
+    }
+
+    /* LEARNING MESSAGE */
+
+    .learning-message {
+      margin-top: 50px;
+      padding: 35px;
+      text-align: center;
+      background: linear-gradient(135deg, #e6f5ff, #f3f1ff);
+      border: 1px solid #cbdff3;
+      border-radius: 18px;
+    }
+
+    .learning-message h2 {
+      color: var(--primary);
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .learning-message p {
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 30px 0;
+      background: #06264d;
+      color: #d7e9ff;
+      text-align: center;
+    }
+
+    .site-footer p {
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .site-footer strong {
+      color: white;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 12px;
+      }
+
+      .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .learning-hero {
+        padding: 65px 0;
+      }
+
+      .learning-hero h1 {
+        font-size: 42px;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .course-card {
+        padding: 26px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 18px;
+      }
+
+      .nav-menu a {
+        font-size: 12px;
+        padding: 8px 9px;
+      }
+
+      .learning-hero h1 {
+        font-size: 36px;
+      }
+
+      .learning-hero p {
+        font-size: 15px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <!-- =========================================================
-       NAVIGATION HEADER LAYER
-  ========================================================= -->
+  <!-- HEADER -->
+
   <header class="site-header">
     <div class="container nav-container">
+
       <a href="index.html" class="logo">
         🌟 NK Digital Hub 2030
       </a>
+
       <nav class="nav-menu">
         <a href="index.html">Home</a>
         <a href="dashboard.html">Dashboard</a>
-        <button type="button" class="btn btn-primary" onclick="logout()">Logout</button>
+        <button type="button" class="btn btn-primary" onclick="logout()">
+          Logout
+        </button>
       </nav>
+
     </div>
   </header>
 
-  <!-- =========================================================
-       CORE ONLINE LEARNING CHANNELS
-  ========================================================= -->
+  <!-- HERO -->
+
   <main>
-    <section class="dashboard-section">
+
+    <section class="learning-hero">
+
+      <div class="container hero-content">
+
+        <span class="hero-badge">
+          🎓 Virtual Learning Academy
+        </span>
+
+        <h1>
+          Explore. <span>Learn.</span> Achieve.
+        </h1>
+
+        <p>
+          Welcome to the Online Classes portal of NK Digital Hub 2030.
+          Explore academic learning, science specialization,
+          computer training and practical accounting modules.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#courses" class="btn btn-primary">
+            Explore Courses
+          </a>
+
+          <a href="dashboard.html" class="btn btn-secondary">
+            ← Back to Dashboard
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- COURSES -->
+
+    <section id="courses" class="learning-section">
+
       <div class="container">
 
-        <!-- Section Introduction Core Header -->
-        <div class="dashboard-header">
-          <span class="dashboard-badge">🎓 Virtual Lecture Dashboard</span>
-          <h1>Online Classes</h1>
-          <p>Explore your primary digital learning streams, training channels, and curated coursework assets.</p>
+        <div class="section-heading">
+
+          <span class="section-tag">
+            Learning Channels
+          </span>
+
+          <h2>Choose Your Learning Path</h2>
+
+          <p>
+            Discover academic resources and skill-based learning
+            programs through our digital education platform.
+          </p>
+
         </div>
 
-        <!-- =========================================================
-             DYNAMIC CLASS CHANNEL SELECTION GRIDS
-        ========================================================= -->
-        <div class="dashboard-grid">
+        <div class="course-grid">
 
-          <!-- K-12 Syllabus Portal -->
-          <div class="dashboard-card">
-            <div class="dashboard-icon">📚</div>
+          <!-- CLASSES 1 TO 12 -->
+
+          <article class="course-card">
+
+            <div class="course-icon">📚</div>
+
+            <span class="course-label">
+              SCHOOL EDUCATION
+            </span>
+
             <h2>Classes 1 to 12</h2>
-            <p>Access structured textbook solutions, core board summaries, and foundational syllabus sheets.</p>
-            <button type="button" class="btn btn-secondary" onclick="alert('System Notice: Class 1 to 12 active streams are currently being calibrated.')">Enter Channel</button>
-          </div>
 
-          <!-- Special Science Tracks -->
-          <div class="dashboard-card">
-            <div class="dashboard-icon">🔬</div>
+            <p>
+              Explore school learning resources, textbook solutions,
+              subject summaries, academic notes and syllabus-based
+              study material for students.
+            </p>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="showNotice('Classes 1 to 12 academic learning resources are being prepared.')"
+            >
+              Enter Learning Channel →
+            </button>
+
+          </article>
+
+          <!-- PCB SCIENCE -->
+
+          <article class="course-card">
+
+            <div class="course-icon">🔬</div>
+
+            <span class="course-label">
+              SCIENCE SPECIALIZATION
+            </span>
+
             <h2>PCB Specialization</h2>
-            <p>Advanced tutorial content focusing on high-tier Physics, Chemistry, and Biology curriculum models.</p>
-            <button type="button" class="btn btn-secondary" onclick="alert('System Notice: PCB video tracks are currently being uploaded.')">Enter Channel</button>
-          </div>
 
-          <!-- Basic Computer Literacy Module -->
-          <div class="dashboard-card">
-            <div class="dashboard-icon">💻</div>
+            <p>
+              Explore Physics, Chemistry and Biology learning tracks
+              with conceptual explanations, topic-based study
+              material and science preparation resources.
+            </p>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="showNotice('Physics, Chemistry and Biology learning content is being prepared.')"
+            >
+              Explore Science →
+            </button>
+
+          </article>
+
+          <!-- COMPUTER -->
+
+          <article class="course-card">
+
+            <div class="course-icon">💻</div>
+
+            <span class="course-label">
+              DIGITAL SKILLS
+            </span>
+
             <h2>Computer Operations</h2>
-            <p>Master standard administrative setups, basic operating software workflows, and operational file safety.</p>
-            <button type="button" class="btn btn-secondary" onclick="alert('System Notice: Computer baseline training nodes open shortly.')">Enter Channel</button>
-          </div>
 
-          <!-- Automation Software & Accounting -->
-          <div class="dashboard-card">
-            <div class="dashboard-icon">🧾</div>
+            <p>
+              Learn computer fundamentals, operating systems,
+              file management, office productivity tools
+              and essential digital skills.
+            </p>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="showNotice('Computer fundamentals and digital training modules are being prepared.')"
+            >
+              Start Computer Learning →
+            </button>
+
+          </article>
+
+          <!-- TALLY -->
+
+          <article class="course-card">
+
+            <div class="course-icon">🧾</div>
+
+            <span class="course-label">
+              ACCOUNTING & FINANCE
+            </span>
+
             <h2>Tally & Finance Core</h2>
-            <p>Learn practical corporate accounting, ledger creation, and real-time GST reconciliation parameters.</p>
-            <button type="button" class="btn btn-secondary" onclick="alert('System Notice: Tally Prime modules are undergoing server alignment.')">Enter Channel</button>
-          </div>
 
-        </div> <!-- Close Dashboard Grid Layout -->
+            <p>
+              Explore accounting fundamentals, ledger management,
+              Tally Prime, GST concepts, business transactions
+              and practical financial record keeping.
+            </p>
 
-        <!-- Navigation Control Anchors -->
-        <div class="hero-buttons" style="margin-top: 40px; justify-content: center; display: flex;">
-          <a href="dashboard.html" class="btn btn-primary">← Back to Dashboard</a>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="showNotice('Tally Prime and accounting training modules are being prepared.')"
+            >
+              Explore Accounting →
+            </button>
+
+          </article>
+
         </div>
 
-      </div> <!-- Close Container -->
+        <!-- LEARNING NOTICE -->
+
+        <div class="learning-message">
+
+          <h2>🚀 Your Learning Journey Starts Here</h2>
+
+          <p>
+            NK Digital Hub 2030 brings academic learning
+            and practical digital skills together
+            in one educational environment.
+          </p>
+
+        </div>
+
+        <!-- BACK BUTTON -->
+
+        <div class="hero-actions" style="justify-content:center; margin-top:40px;">
+
+          <a href="dashboard.html" class="btn btn-primary">
+            ← Return to Dashboard
+          </a>
+
+          <a href="index.html" class="btn btn-secondary">
+            Home Page
+          </a>
+
+        </div>
+
+      </div>
+
     </section>
+
   </main>
 
-  <!-- =========================================================
-       FOOTER LAYER
-  ========================================================= -->
+  <!-- FOOTER -->
+
   <footer class="site-footer">
+
     <div class="container">
-      <p>&copy; 2026 NK Digital Hub 2030. All Rights Reserved. Managed under Lead System Administration.</p>
+
+      <p>
+        <strong>🌟 NK Digital Hub 2030</strong>
+      </p>
+
+      <p>
+        Learn. Build. Grow.
+      </p>
+
+      <p>
+        © <span id="currentYear">2026</span>
+        NK Digital Hub 2030. All Rights Reserved.
+      </p>
+
+      <p>
+        Managed by Narendra Kumar
+      </p>
+
     </div>
+
   </footer>
 
-  <!-- =========================================================
-       CORE RUNTIME PLATFORM SCRIPT HOOKS
-  ========================================================= -->
-  <script type="module" src="App.js"></script>
+  <!-- PAGE SCRIPTS -->
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    function showNotice(message) {
+      alert("NK Digital Hub 2030\n\n" + message);
+    }
+  </script>
+
+  <script type="module" src="app.js"></script>
+
 </body>
 </html>
