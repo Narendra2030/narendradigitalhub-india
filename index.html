@@ -1,13 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NK Digital Hub 2030 - Premium educational resources, comprehensive computer skill modules, and essential online utilities led by Narendra Kumar.">
+
+  <meta name="description" content="NK Digital Hub 2030 - Premium educational resources, computer skills, academic support and online digital services led by Narendra Kumar.">
+
   <meta name="author" content="Narendra Kumar">
+
   <title>NK Digital Hub 2030 | Narendra Kumar</title>
-  
-  <!-- EMBEDDED SYSTEM BLUEPRINT CSS -->
+
   <style>
     :root {
       --primary-color: #06264d;
@@ -53,6 +56,8 @@
       width: min(1180px, 92%);
       margin: 0 auto;
     }
+
+    /* HEADER */
 
     .site-header {
       position: sticky;
@@ -119,6 +124,8 @@
       box-shadow: 0 8px 20px rgba(8, 119, 201, 0.35);
     }
 
+    /* HERO SECTION */
+
     .hero-section {
       position: relative;
       overflow: hidden;
@@ -127,6 +134,7 @@
       align-items: center;
       padding: 95px 0;
       color: #ffffff;
+
       background:
         radial-gradient(circle at 15% 20%, rgba(0, 170, 255, 0.28), transparent 32%),
         radial-gradient(circle at 85% 15%, rgba(87, 74, 255, 0.30), transparent 34%),
@@ -142,11 +150,49 @@
       top: -220px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.18);
+
       box-shadow:
         0 0 0 45px rgba(255, 255, 255, 0.035),
         0 0 0 90px rgba(255, 255, 255, 0.025),
         0 0 0 135px rgba(255, 255, 255, 0.018);
     }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 15px;
+      margin-bottom: 22px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    .hero-text h1 span {
+      color: #48c5ff;
+    }
+
+    .hero-text p {
+      max-width: 720px;
+      color: #d7e9ff;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    /* BUTTONS */
 
     .btn {
       display: inline-flex;
@@ -162,93 +208,287 @@
       transition: all var(--transition-smooth);
     }
 
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { color: #ffffff; background: linear-gradient(135deg, var(--secondary-color), #1554a5); box-shadow: 0 7px 20px rgba(8, 119, 201, 0.25); }
-    .btn-secondary { color: #0b4e91; background: #ffffff; border-color: #bcd4ed; box-shadow: 0 5px 15px rgba(20, 50, 90, 0.08); }
-    .btn-secondary:hover { color: #06457f; background: #edf7ff; border-color: #78b9e9; }
-    
-    .hero-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
-    .content-section { position: relative; padding: 85px 0; border-bottom: 1px solid #d9e3ef; }
-    .content-section:nth-of-type(even) { background: #f8fbff; }
-    .section-heading { max-width: 780px; margin: 0 auto 42px; text-align: center; }
-    
-    .section-heading > span {
-      display: inline-block; padding: 5px 12px; margin-bottom: 12px; border-radius: 999px;
-      color: #0868ae; background: #e7f4ff; border: 1px solid #c6e5fa; font-size: 12px; font-weight: 900;
-      text-transform: uppercase; letter-spacing: 1.2px;
+    .btn:hover {
+      transform: translateY(-2px);
     }
 
-    .section-heading h2 { margin-bottom: 12px; color: #12345c; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; letter-spacing: -1px; }
-    .section-heading p { color: #657891; font-size: 16px; }
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--secondary-color), #1554a5);
+      box-shadow: 0 7px 20px rgba(8, 119, 201, 0.25);
+    }
 
-    /* AI Notes Section Styles Custom Integration */
-    .notes-input-wrapper {
+    .btn-secondary {
+      color: #0b4e91;
+      background: #ffffff;
+      border-color: #bcd4ed;
+      box-shadow: 0 5px 15px rgba(20, 50, 90, 0.08);
+    }
+
+    .btn-secondary:hover {
+      color: #06457f;
+      background: #edf7ff;
+      border-color: #78b9e9;
+    }
+
+    .hero-buttons {
       display: flex;
-      gap: 12px;
-      margin-bottom: 24px;
+      align-items: center;
       flex-wrap: wrap;
-    }
-    .notes-input {
-      flex: 1;
-      min-width: 280px;
-      padding: 14px 18px;
-      border: 2px solid var(--border-color);
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
-      background: #ffffff;
-      color: var(--text-main);
-      transition: border-color var(--transition-smooth);
-    }
-    .notes-input:focus { border-color: var(--secondary-color); }
-    
-    .loader-spinner {
-      border: 4px solid #eef3f9;
-      border-top: 4px solid var(--secondary-color);
-      border-radius: 50%;
-      width: 35px;
-      height: 35px;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 12px auto;
-    }
-    
-    .notes-result-box {
-      display: none;
-      text-align: left;
-      margin-top: 35px;
-      padding: 30px;
-      background: #ffffff;
-      border-left: 5px solid var(--secondary-color);
-      border-radius: 8px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.03);
-      max-height: 550px;
-      overflow-y: auto;
+      gap: 13px;
+      margin-top: 30px;
     }
 
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* CONTENT SECTIONS */
+
+    .content-section {
+      position: relative;
+      padding: 85px 0;
+      border-bottom: 1px solid #d9e3ef;
+    }
+
+    .content-section:nth-of-type(even) {
+      background: #f8fbff;
+    }
+
+    .section-heading {
+      max-width: 780px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-heading > span {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      color: #0868ae;
+      background: #e7f4ff;
+      border: 1px solid #c6e5fa;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 12px;
+      color: #12345c;
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: #657891;
+      font-size: 16px;
+    }
+
+    /* CARDS */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .hub-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(22, 57, 91, 0.05);
+      transition: all var(--transition-smooth);
+    }
+
+    .hub-card:hover {
+      transform: translateY(-6px);
+      border-color: #83bce8;
+      box-shadow: 0 15px 35px rgba(22, 57, 91, 0.12);
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #e8f4ff;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .hub-card h3 {
+      color: #12345c;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .hub-card p {
+      color: #64778e;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card-link {
+      display: inline-block;
+      color: #0877c9;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .card-link:hover {
+      color: #06264d;
+    }
+
+    /* ABOUT */
+
+    .about-box {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(22, 57, 91, 0.05);
+    }
+
+    .about-box p {
+      color: #64778e;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 40px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(22, 57, 91, 0.05);
+    }
+
+    .contact-box p {
+      color: #64778e;
+      margin-bottom: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 35px 0;
+      color: #d7e9ff;
+      text-align: center;
+      background: #06264d;
+    }
+
+    .site-footer p {
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .site-footer a {
+      color: #48c5ff;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 768px) {
-      .nav-container { flex-direction: column; padding: 15px 0; gap: 15px; }
-      .nav-menu { justify-content: center; width: 100%; }
-      .hero-text h1 { font-size: 46px; }
-      .hero-buttons { justify-content: center; }
-      .notes-input-wrapper { flex-direction: column; }
-      .notes-input-wrapper .btn { width: 100%; }
+      .nav-container {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 15px;
+      }
+
+      .nav-menu {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .hero-section {
+        min-height: auto;
+        padding: 85px 0;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 46px;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .content-section {
+        padding: 65px 0;
+      }
+
+      .about-box,
+      .contact-box {
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 18px;
+      }
+
+      .nav-menu a {
+        font-size: 12px;
+        padding: 8px 9px;
+      }
+
+      .hero-text h1 {
+        font-size: 38px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
+
 <body>
 
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container nav-container">
-      <a href="index.html" class="logo">🌟 NK Digital Hub 2030</a>
+
+      <a href="index.html" class="logo">
+        🌟 NK Digital Hub 2030
+      </a>
+
       <nav class="nav-menu">
-        <a href="index.html">Home</a>
+        <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#youtube-notes">AI Notes</a>
         <a href="#skills">Skills</a>
         <a href="#learning">Learning</a>
         <a href="#services">Services</a>
@@ -258,46 +498,323 @@
         <a href="login.html">Login</a>
         <a href="signup.html" class="nav-signup">Create Account</a>
       </nav>
+
     </div>
   </header>
 
   <main>
-    <!-- HOME HERO SECTION -->
+
+    <!-- HOME HERO -->
     <section id="home" class="hero-section">
+
       <div class="container hero-content">
+
         <div class="hero-text">
-          <span class="hero-badge">🚀 Welcome to NK Digital Hub 2030</span>
-          <h1>Learn. <span>Build.</span> Grow.</h1>
-          <p>An advanced engineering environment focused on technical growth, professional computer skills, academic support, and seamless digital service distribution.</p>
+
+          <span class="hero-badge">
+            🚀 Welcome to NK Digital Hub 2030
+          </span>
+
+          <h1>
+            Learn. <span>Build.</span> Grow.
+          </h1>
+
+          <p>
+            An advanced digital learning environment focused on
+            technical growth, professional computer skills,
+            academic support, and seamless digital services.
+          </p>
+
           <div class="hero-buttons">
-            <a href="#about" class="btn btn-primary">Explore Profile</a>
-            <a href="signup.html" class="btn btn-secondary">Create Account</a>
+            <a href="#about" class="btn btn-primary">
+              Explore Profile
+            </a>
+
+            <a href="signup.html" class="btn btn-secondary">
+              Create Account
+            </a>
           </div>
+
         </div>
+
       </div>
+
     </section>
 
-    <!-- NEW SECTION: AI YOUTUBE NOTES GENERATOR -->
-    <section id="youtube-notes" class="content-section" style="background: linear-gradient(180deg, #eef3f9 0%, #ffffff 100%);">
+    <!-- ABOUT -->
+    <section id="about" class="content-section">
+
       <div class="container">
+
         <div class="section-heading">
-          <span>AI Intelligent Module</span>
-          <h2>AI YouTube Notes Generator</h2>
-          <p>किसी भी यूट्यूब वीडियो का लिंक पेस्ट करें और सिर्फ 1-क्लिक में बेहतरीन AI स्टडी नोट्स प्राप्त करें।</p>
+          <span>About Us</span>
+          <h2>Welcome to NK Digital Hub 2030</h2>
+          <p>Digital learning, computer skills and educational support.</p>
         </div>
 
-        <div style="max-width: 850px; margin: 0 auto; background: #ffffff; padding: 35px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(22, 57, 91, 0.05);">
-          
-          <div class="notes-input-wrapper">
-            <input type="text" id="ytUrlInput" class="notes-input" placeholder="यहाँ YouTube वीडियो का लिंक डालें (उदा. https://youtube.com...)">
-            <button onclick="generateVideoNotes()" id="genNotesBtn" class="btn btn-primary">नोट्स जनरेट करें</button>
+        <div class="about-box">
+
+          <p>
+            NK Digital Hub 2030 is a digital learning and educational
+            platform led by Narendra Kumar.
+          </p>
+
+          <p>
+            Our mission is to provide useful educational resources,
+            professional computer training, academic support and
+            essential digital services through a modern online platform.
+          </p>
+
+          <p>
+            We focus on learning, technology, practical skills,
+            and digital empowerment.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="content-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span>Professional Skills</span>
+          <h2>Computer & Digital Skills</h2>
+          <p>Build practical knowledge for education and professional growth.</p>
+        </div>
+
+        <div class="card-grid">
+
+          <div class="hub-card">
+            <div class="card-icon">💻</div>
+            <h3>Computer Fundamentals</h3>
+            <p>Learn computer basics, operating systems, file management and essential digital skills.</p>
           </div>
 
-          <!-- Loading Spinner -->
-          <div id="notesLoader" style="display: none; margin: 30px 0; text-align: center;">
-            <div class="loader-spinner"></div>
-            <p style="color: var(--primary-color); font-weight: 600;">NK Digital Hub AI वीडियो से नोट्स तैयार कर रहा है... कृपया 15-20 सेकंड प्रतीक्षा करें।</p>
+          <div class="hub-card">
+            <div class="card-icon">📊</div>
+            <h3>MS Office</h3>
+            <p>Improve your skills in Microsoft Word, Excel and PowerPoint for professional work.</p>
           </div>
 
-          <!-- Output Box -->
-          <div id="notesResultBox" class="notes-result-box">
+          <div class="hub-card">
+            <div class="card-icon">🧾</div>
+            <h3>Tally & GST</h3>
+            <p>Explore accounting fundamentals, Tally Prime, GST concepts and business records.</p>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">🌐</div>
+            <h3>Internet & Digital Tools</h3>
+            <p>Understand internet applications, online tools and digital productivity.</p>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">⌨️</div>
+            <h3>Data Entry</h3>
+            <p>Develop typing, data processing, document formatting and accuracy skills.</p>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">📱</div>
+            <h3>Online Services</h3>
+            <p>Learn about useful online utilities and digital application assistance.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LEARNING -->
+    <section id="learning" class="content-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span>Education</span>
+          <h2>Learning & Academic Support</h2>
+          <p>Educational resources for students and lifelong learners.</p>
+        </div>
+
+        <div class="card-grid">
+
+          <div class="hub-card">
+            <div class="card-icon">📚</div>
+            <h3>Classes 1–12</h3>
+            <p>Academic support, learning materials and educational resources for school students.</p>
+            <a href="study-material.html" class="card-link">Explore Learning →</a>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">🔬</div>
+            <h3>Science Learning</h3>
+            <p>Explore Physics, Chemistry and Biology learning resources and concepts.</p>
+            <a href="science.html" class="card-link">Explore Science →</a>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">🎓</div>
+            <h3>Virtual Learning</h3>
+            <p>Discover online educational resources and structured learning opportunities.</p>
+            <a href="online-classes.html" class="card-link">View Classes →</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="content-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span>Digital Solutions</span>
+          <h2>Our Services</h2>
+          <p>Practical computer and digital assistance.</p>
+        </div>
+
+        <div class="card-grid">
+
+          <div class="hub-card">
+            <div class="card-icon">📝</div>
+            <h3>Document Preparation</h3>
+            <p>Word documents, application writing, typing and professional formatting.</p>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">📈</div>
+            <h3>Excel & Data Work</h3>
+            <p>Spreadsheet preparation, data organization, calculations and reports.</p>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">🖥️</div>
+            <h3>Digital Assistance</h3>
+            <p>Support for online utilities, digital forms and general computer-related tasks.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="content-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span>Digital Library</span>
+          <h2>Educational Resources</h2>
+          <p>Explore learning materials and useful digital resources.</p>
+        </div>
+
+        <div class="card-grid">
+
+          <div class="hub-card">
+            <div class="card-icon">📖</div>
+            <h3>Study Material</h3>
+            <p>Access academic notes, learning documents and study resources.</p>
+            <a href="study-material.html" class="card-link">Open Study Material →</a>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">📂</div>
+            <h3>Downloads</h3>
+            <p>Find downloadable educational documents and digital learning files.</p>
+            <a href="downloads.html" class="card-link">Explore Downloads →</a>
+          </div>
+
+          <div class="hub-card">
+            <div class="card-icon">🛍️</div>
+            <h3>Digital Store</h3>
+            <p>Visit the NK Digital Hub online store for available digital resources.</p>
+            <a href="https://nkdigitalhub.store" target="_blank" rel="noopener noreferrer" class="card-link">Visit Store →</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="content-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span>Get In Touch</span>
+          <h2>Contact NK Digital Hub</h2>
+          <p>Connect for learning, computer skills and digital assistance.</p>
+        </div>
+
+        <div class="contact-box">
+
+          <h3>NK Digital Hub 2030</h3>
+
+          <p>
+            Founder & Digital Learning Coordinator: Narendra Kumar
+          </p>
+
+          <div class="contact-links">
+
+            <a href="mailto:Nk3560777@gmail.com" class="btn btn-primary">
+              Email Us
+            </a>
+
+            <a href="https://instagram.com/nk_calmbeing/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Instagram
+            </a>
+
+            <a href="https://nkdigitalhub.store" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Digital Store
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <p><strong>🌟 NK Digital Hub 2030</strong></p>
+
+      <p>Learn. Build. Grow.</p>
+
+      <p>
+        © <span id="currentYear">2026</span>
+        NK Digital Hub 2030. All Rights Reserved.
+      </p>
+
+      <p>Designed & Managed by Narendra Kumar</p>
+
+    </div>
+
+  </footer>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
