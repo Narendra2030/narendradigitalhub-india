@@ -1,25 +1,50 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Core Public Gateway Index Layer -->
+  <!-- NK DIGITAL HUB 2030 - GOOGLE SITEMAP -->
+
+  <!-- Homepage -->
   <url>
-    <loc>https://narendra2030.github.io/narendradigitalhub-india/</loc>
+    <loc>https://narendra2030.github.io/narendadigitalhub-india/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Public Account Authentication Entry -->
+  <!-- Login -->
   <url>
-    <loc>https://narendra2030.github.io/narendradigitalhub-india/login.html</loc>
+    <loc>https://narendra2030.github.io/narendadigitalhub-india/login.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
   </url>
 
-  <!-- Public Account Registration Gateway -->
+  <!-- Signup -->
   <url>
-    <loc>https://narendra2030.github.io/narendradigitalhub-india/signup.html</loc>
+    <loc>https://narendra2030.github.io/narendadigitalhub-india/signup.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Online Classes -->
+  <url>
+    <loc>https://narendra2030.github.io/narendadigitalhub-india/online-classes.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Dashboard -->
+  <url>
+    <loc>https://narendra2030.github.io/narendadigitalhub-india/dashboard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <!-- Profile -->
+  <url>
+    <loc>https://narendra2030.github.io/narendadigitalhub-india/profile.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
 
 </urlset>
